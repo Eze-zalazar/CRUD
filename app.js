@@ -1,4 +1,5 @@
-let ListaEmpleados = [];
+/*let ListaEmpleados = [];*/
+let ListaEmpleados = JSON.parse(localStorage.getItem('empleados')) || [];
 
 let empleadoActual = {
     id: null,
@@ -38,8 +39,10 @@ function agregarEmpleado() {
     };
 
     ListaEmpleados.push(nuevoEmpleado);
+    guardarEnStorage();
     resetFormulario();
     MostrarEmpleados();
+   
 }
 
 function MostrarEmpleados() {
@@ -87,15 +90,20 @@ function editarEmpleado() {
         nombre: nombreInput.value,
         puesto: puestoInput.value
     };
-
+    guardarEnStorage();
     resetFormulario();
     MostrarEmpleados();
 }
 
 function eliminarEmpleado(id) {
     ListaEmpleados = ListaEmpleados.filter(emp => emp.id !== id);
+    guardarEnStorage();
     MostrarEmpleados();
 }
+function guardarEnStorage() {
+    localStorage.setItem('empleados', JSON.stringify(ListaEmpleados));
+}
+
 
 function resetFormulario() {
     formulario.reset();
@@ -103,4 +111,5 @@ function resetFormulario() {
     editando = false;
     empleadoActual = { id: null, nombre: '', puesto: '' };
 }
+MostrarEmpleados();
 
