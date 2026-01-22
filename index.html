@@ -11,18 +11,47 @@
         <h1>CRUD Local JavaScript</h1>
     </div>
     <div class="contenedor">
-    <div class="div-formulario">
-        <h2>Formulario</h2>
+        <div class="div-formulario">
 
-        <form action="#" id="formulario">
-            <input type="text" id="nombre" placeholder="Ingresa un nombre">
-            <input type="text" id="puesto" placeholder="Ingrese el puesto">
-            <button type="submit" id="btnAgregar">Agregar</button>
-        </form>
-    </div>
+    <button id="btnMostrarForm" class="btn-agregar">
+        ➕ Agregar producto
+    </button>
+
+    <form id="formulario" class="form-oculto">
+        <input type="text" id="codigo" placeholder="Código">
+        <input type="text" id="descripcion" placeholder="Descripción">
+        <input type="text" id="precio" placeholder="Precio">
+        <input type="text" id="categoria" placeholder="Categoría">
+        <input type="text" id="stock" placeholder="Stock">
+        <button type="submit">Guardar</button>
+    </form>
+
+</div>
     <div class="div-listado">
-        <h2>Listado Empleados</h2>
-        <div class="div-empleados">
+        <h2>Listado Productos</h2>
+        
+        <input 
+        type="text" 
+        id="buscarProducto" 
+        placeholder="Buscar por descripción..."
+    >
+    <select id="ordenPrecio">
+    <option value="">Ordenar por precio</option>
+    <option value="asc">Precio: menor a mayor</option>
+    <option value="desc">Precio: mayor a menor</option>
+</select>
+
+        <div class="grid-header">
+        <span>Código</span>
+        <span>Descripción</span>
+        <span>Precio</span>
+        <span>Categoría</span>
+        <span>Stock</span>
+        <span>Acciones</span>
+        </div>
+
+        
+        <div class="div-producto">
         </div>
         </div>
 

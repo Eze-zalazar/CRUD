@@ -1,115 +1,221 @@
-/*let ListaEmpleados = [];*/
-let ListaEmpleados = JSON.parse(localStorage.getItem('empleados')) || [];
+/*let ListaProductos = [];*/
+let ListaProductos = JSON.parse(localStorage.getItem('productos')) || [];
 
-let empleadoActual = {
+let productoActual = {
     id: null,
-    nombre: '',
-    puesto: ''
+    codigo: '',
+    descripcion: '',
+    precio: '',
+    categoria: '',
+    stock: ''
 };
+
 
 let editando = false;
 
 const formulario = document.querySelector('#formulario');
-const nombreInput = document.querySelector('#nombre');
-const puestoInput = document.querySelector('#puesto');
+const codigoInput = document.querySelector('#codigo');
+const descripcionInput = document.querySelector('#descripcion');
+const precioInput = document.querySelector('#precio');
+const categoriaInput = document.querySelector('#categoria');
+const stockInput = document.querySelector('#stock');
 const btnSubmit = formulario.querySelector('button[type="submit"]');
+const btnMostrarForm = document.getElementById("btnMostrarForm");
+const buscarInput = document.querySelector('#buscarProducto');
+const ordenPrecio = document.querySelector("#ordenPrecio");
+
+btnMostrarForm.addEventListener("click", () => {
+    const visible = formulario.classList.contains("form-visible");
+
+    formulario.classList.toggle("form-visible");
+
+
+    btnMostrarForm.textContent = visible
+        ? "➕ Agregar producto"
+        : "✖ Cancelar";
+});
+ordenPrecio.addEventListener("change", ordenarPorPrecio);
+
 
 formulario.addEventListener('submit', validarFormulario);
+if (buscarInput) {
+    buscarInput.addEventListener('input', buscarProducto);
+}
+
+function actualizarHeader() {
+    const header = document.querySelector(".grid-header");
+
+    if (ListaProductos.length > 0) {
+        header.classList.add("visible");
+    } else {
+        header.classList.remove("visible");
+    }
+}
+
 
 function validarFormulario(e) {
     e.preventDefault();
 
-    if (!nombreInput.value.trim() || !puestoInput.value.trim()) {
+    if (!codigoInput.value.trim() || !descripcionInput.value.trim() || !precioInput.value.trim() || !categoriaInput.value.trim() ||!stockInput.value.trim() ) {
         alert('Todos los campos son obligatorios');
         return;
     }
 
     if (editando) {
-        editarEmpleado();
+        editarProduto();
     } else {
-        agregarEmpleado();
+        agregarProducto();
     }
 }
 
-function agregarEmpleado() {
-    const nuevoEmpleado = {
+function agregarProducto() {
+    const nuevoProducto = {
         id: Date.now(),
-        nombre: nombreInput.value,
-        puesto: puestoInput.value
+        codigo: codigoInput.value,
+        descripcion: descripcionInput.value,
+        precio: precioInput.value,
+        categoria: categoriaInput.value,
+        stock: stockInput.value
     };
 
-    ListaEmpleados.push(nuevoEmpleado);
+    ListaProductos.push(nuevoProducto);
     guardarEnStorage();
     resetFormulario();
-    MostrarEmpleados();
+    MostrarProducto();
+    actualizarHeader();
    
 }
 
-function MostrarEmpleados() {
-    const divEmpleados = document.querySelector('.div-empleados');
-    divEmpleados.innerHTML = '';
+function MostrarProducto(lista = ListaProductos) {
+    const divProducto = document.querySelector('.div-producto');
+    divProducto.innerHTML = '';
 
-    ListaEmpleados.forEach(empleado => {
-        const { id, nombre, puesto } = empleado;
+    lista.forEach(producto => {
+        const { id, codigo, descripcion, precio, categoria, stock } = producto;
 
-        const parrafo = document.createElement('p');
-        parrafo.textContent = `${nombre} - ${puesto} `;
+        const fila = document.createElement('div');
+        fila.classList.add('producto-item');
 
         const editarBoton = document.createElement('button');
         editarBoton.textContent = 'Editar';
         editarBoton.classList.add('btn', 'btn-editar');
-        editarBoton.onclick = () => cargarEmpleado(empleado);
+        editarBoton.onclick = () => cargarProducto(producto);
 
         const eliminarBoton = document.createElement('button');
         eliminarBoton.textContent = 'Eliminar';
         eliminarBoton.classList.add('btn', 'btn-eliminar');
-        eliminarBoton.onclick = () => eliminarEmpleado(id);
+        eliminarBoton.onclick = () => eliminarProducto(id);
 
-        parrafo.append(editarBoton, eliminarBoton);
-        divEmpleados.append(parrafo, document.createElement('hr'));
+        const acciones = document.createElement('div');
+        acciones.append(editarBoton, eliminarBoton);
+
+        fila.innerHTML = `
+            <span>${codigo}</span>
+            <span>${descripcion}</span>
+            <span>${precio}</span>
+            <span>${categoria}</span>
+            <span>${stock}</span>
+        `;
+
+        fila.appendChild(acciones);
+        divProducto.appendChild(fila);
     });
 }
 
-function cargarEmpleado(empleado) {
-    empleadoActual = { ...empleado };
 
-    nombreInput.value = empleado.nombre;
-    puestoInput.value = empleado.puesto;
 
-    btnSubmit.textContent = 'Actualizar';
+function cargarProducto(producto) {
+    productoActual = { ...producto };
+
+    codigoInput.value = producto.codigo;
+    descripcionInput.value = producto.descripcion;
+    precioInput.value = producto.precio;
+    categoriaInput.value = producto.categoria;
+    stockInput.value = producto.stock;
+
+    formulario.classList.remove("form-oculto");
+    formulario.classList.add("form-visible");
+
+    btnMostrarForm.textContent = "✖ Cancelar";
+    btnSubmit.textContent = "Actualizar";
     editando = true;
 }
-
-function editarEmpleado() {
-    const index = ListaEmpleados.findIndex(
-        emp => emp.id === empleadoActual.id
+function editarProduto() {
+    const index = ListaProductos.findIndex(
+        producto => producto.id === productoActual.id
     );
 
-    ListaEmpleados[index] = {
-        id: empleadoActual.id,
-        nombre: nombreInput.value,
-        puesto: puestoInput.value
+    ListaProductos[index] = {
+        id: productoActual.id,
+        codigo: codigoInput.value,
+        descripcion: descripcionInput.value,
+        precio: precioInput.value,
+        categoria: categoriaInput.value,
+        stock: stockInput.value
     };
     guardarEnStorage();
     resetFormulario();
-    MostrarEmpleados();
+    MostrarProducto();
+    actualizarHeader();
 }
 
-function eliminarEmpleado(id) {
-    ListaEmpleados = ListaEmpleados.filter(emp => emp.id !== id);
+function eliminarProducto(id) {
+    ListaProductos = ListaProductos.filter(emp => emp.id !== id);
     guardarEnStorage();
-    MostrarEmpleados();
+    MostrarProducto();
+    actualizarHeader();
 }
 function guardarEnStorage() {
-    localStorage.setItem('empleados', JSON.stringify(ListaEmpleados));
+    localStorage.setItem('productos', JSON.stringify(ListaProductos));
 }
 
 
 function resetFormulario() {
     formulario.reset();
-    btnSubmit.textContent = 'Agregar';
+   formulario.classList.remove("form-visible");
+
+    btnSubmit.textContent = "Guardar";
+    btnMostrarForm.textContent = "➕ Agregar producto";
+
     editando = false;
-    empleadoActual = { id: null, nombre: '', puesto: '' };
+    productoActual = {
+        id: null,
+        codigo: '',
+        descripcion: '',
+        precio: '',
+        categoria: '',
+        stock: ''
+    };
 }
-MostrarEmpleados();
+
+function buscarProducto() {
+    const texto = buscarInput.value.toLowerCase();
+
+    const productosFiltrados = ListaProductos.filter(producto =>
+        producto.descripcion.toLowerCase().includes(texto)
+    );
+
+    MostrarProducto(productosFiltrados);
+}
+function ordenarPorPrecio() {
+    let productosOrdenados = [...ListaProductos];
+
+    if (ordenPrecio.value === "asc") {
+        productosOrdenados.sort(
+            (a, b) => parseFloat(a.precio) - parseFloat(b.precio)
+        );
+    } 
+    else if (ordenPrecio.value === "desc") {
+        productosOrdenados.sort(
+            (a, b) => parseFloat(b.precio) - parseFloat(a.precio)
+        );
+    }
+
+    MostrarProducto(productosOrdenados);
+}
+
+
+
+MostrarProducto();
+actualizarHeader();
 

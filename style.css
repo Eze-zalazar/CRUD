@@ -1,33 +1,41 @@
+/* RESET */
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body{
     background-color: aliceblue;
 }
+
+/* TÍTULO */
 .div-titulo{
     width: 100%;
     height: 100px;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;   /* ⬇ uno abajo del otro */
+    align-items: center;      /* centra horizontal */
 }
+
 .div-titulo h1{
     font-weight: 300;
 }
+
+/* CONTENEDOR */
 .contenedor{
     width: 100%;
     height: calc(100vh - 100px);
     display: flex;
-    justify-content: center;
+    flex-direction: column;   /* 👈 CLAVE */
+    align-items: center;
 }
 
-/*ESTILOS FORMULARIOS*/
+/* FORMULARIO */
 .contenedor .div-formulario{
-    width: 30%;
-    height: 250px;
-    margin: 15px 15px;
+    width: 60%;
+    height: auto;
+    margin: 15px;
     background-color: rgb(143, 154, 164);
     display: flex;
     flex-direction: column;
@@ -36,59 +44,92 @@ body{
     border-radius: 10px;
     box-shadow: 10px 10px rgba(0,0,0,0.3);
 }
-.contenedor.div-formulario h2{
-    margin-top: 10px;
-    font-weight: 300;
-    font-size: 2em;
-    color: whitesmoke;
-}
+
 .contenedor .div-formulario form{
     width: 100%;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 }
-.contenedor .div-formulario form input,
-.contenedor .div-formulario form button{
+
+.contenedor .div-formulario input,
+.contenedor .div-formulario button{
     width: 60%;
-    padding: 10px 10px;
-    margin: 10px 10px;
+    padding: 10px;
+    margin: 8px 0;
 }
 
-/*ESTILO DEL LISTADO*/
+/* BUSCADOR */
+#buscarProducto{
+    width: 80%;
+    padding: 8px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+/* LISTADO */
 .contenedor .div-listado{
     width: 55%;
-    height: calc(100% - 50px);
-    margin: 15px 15px;
+    margin: 15px;
     background-color: rgb(143, 154, 164);
     display: flex;
     flex-direction: column;
-    align-items: center;
     border-radius: 10px;
-    box-shadow:10px 10px #4a3232 ;
+    box-shadow:10px 10px #4a3232;
 }
-.contenedor .div-listado .div-empleados{
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 15px;
-    padding: 0 30px;
 
-}
-.contenedor .div-listado .div-empleados p{
-    margin: 10px 0;
-    font-size: 1em;
-    color: #000000;
-}
-hr{
+/* GRID */
+.grid-header,
+.producto-item{
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr 1.5fr 1fr 2fr;
+    align-items: center;
     width: 100%;
-    height: 1px;
+    border-left: 1px solid #555;
+    border-right: 1px solid #555;
 }
-/*Estilo Botones*/
+
+/* HEADER */
+.grid-header{
+    font-weight: bold;
+    background-color: #b0bcc6;
+    border-top: 1px solid #555;
+    border-bottom: 2px solid #333;
+}
+
+/* FILAS */
+.producto-item{
+    border-bottom: 1px solid #555;
+}
+
+/* CELDAS */
+.grid-header span,
+.producto-item span,
+.producto-item div{
+    padding: 10px;
+    border-right: 1px solid #555;
+}
+
+/* QUITAR BORDE ÚLTIMA COLUMNA */
+.grid-header span:last-child,
+.producto-item div:last-child{
+    border-right: none;
+}
+/* Oculto por defecto */
+.grid-header{
+    display: none;
+}
+
+/* Visible cuando hay productos */
+.grid-header.visible{
+    display: grid;
+}
+
+
+
+
+/* BOTONES */
 .btn{
     padding: 5px 10px;
     border: none;
@@ -96,9 +137,50 @@ hr{
     color: white;
     border-radius: 50px;
 }
+
 .btn-editar{
     background-color: green;
 }
+
 .btn-eliminar{
     background-color: red;
+}
+/* Botón agregar */
+.btn-agregar{
+    padding: 12px 20px;
+    border: none;
+    background-color: #2c7be5;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+#formulario{
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+#ordenPrecio{
+    width: 50%;
+    padding: 8px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+
+#formulario.form-visible{
+    max-height: 500px; /* suficiente para inputs */
+    opacity: 1;
+}
+
+
+@media (max-width: 768px){
+    .contenedor .div-formulario{
+        width: 95%;
+    }
 }
